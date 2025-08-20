@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏵 Post Generator 🌸</title>
+<link rel="icon" type="image/hbpng" href="cherry.png">
+<style>
+     body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f9f5ff;
+      text-align: center;
+      padding: 40px;
+      background-color: #b19adb;
+    }
+
+    button {
+      background: linear-gradient(90deg, #c084fc, #a78bfa, #7c3aed);
+      color: white;
+      font-weight: bold;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease-in-out;
+      box-shadow: 0px 4px 10px rgba(167, 139, 250, 0.5);
+    }
+
+    /* Hover effect */
+    button:hover {
+      background: linear-gradient(90deg, #7c3aed, #a78bfa, #c084fc);
+      box-shadow: 0px 6px 15px rgba(167, 139, 250, 0.7);
+      transform: translateY(-3px);
+    }
+
+    /* Click effect */
+    button:active {
+      transform: scale(0.95);
+    }
+#addd {
+      width: 50%;
+      margin: 30px auto;
+      overflow-wrap: break-word;
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #e9d5ff, #c4b5fd, #a78bfa, #d8b4fe);
+      background-size: 300% 300%;
+      box-shadow: 0px 8px 20px rgba(167, 139, 250, 0.5);
+      text-align: left;
+      color: #2e1065;
+      box-sizing: border-box;
+    }
+
+
+input[type="text"],
+    textarea {
+      width: 95%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid #ddd6fe;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+      background: rgba(255, 255, 255, 0.95);
+      color: #2e1065;
+      box-shadow: inset 0px 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #a78bfa;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #a78bfa;
+      box-shadow: 0 0 8px rgba(167, 139, 250, 0.7);
+    }
+
+    textarea {
+      resize: none;
+      min-height: 100px;
+    }
+input[type="text"],
+    textarea {
+      width: 95%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid #ddd6fe;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+      background: rgba(255, 255, 255, 0.95);
+      color: #2e1065;
+      box-shadow: inset 0px 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #a78bfa;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #a78bfa;
+      box-shadow: 0 0 8px rgba(167, 139, 250, 0.7);
+    }
+
+    textarea {
+      resize: none;
+      min-height: 100px;
+  
+    }
+</style>
+</head>
+<body>
+<button onclick="add()">Add Post</button>
+<br><br><br>
+<div class="addt"></div>
+<div id="addd"></div>
+<img src="" alt="">
+
+<script>
+    function add() {
+    let things = document.getElementsByClassName("addt")[0];
+
+    things.innerHTML = `
+        <input type="text" id="text" placeholder="Enter title">
+        <br><br>
+        <textarea id="desc" placeholder="Enter description"></textarea>
+        <br><br>
+<label for="">Background Color:  <input type="color" name="" id="bg"></label>
+<br><br>
+<label for=""> Heading Color:  <input type="color" name="" id="hc"></label>
+<br><br>
+<label for=""> Descirption  Color:  <input type="color" name="" id="bod"></label>
+<br><br>
+<label for=""> image:  <input type="file" name="" id="img"></label>
+<br><br>
+        <button onclick="post()">Add a Post</button>
+    `;
+}
+
+function post() {
+    let text  = document.getElementById("text").value;
+    let desc  = document.getElementById("desc").value;
+    let add = document.getElementById("addd");
+   let bg = document.getElementById("bg").value
+  let  head = document.getElementById("hc").value
+  let body = document.getElementById("bod").value
+  img = document.getElementById("img").files[0]
+    let imgURL = "";
+    if (img) {
+        imgURL = URL.createObjectURL(img);
+    }
+  add.innerHTML = `
+    <div id="addd" style="background:${bg}">
+      <h3 style="color:${head}">${text}</h3>
+      <img src="${imgURL}"  style="max-width:100%; border-radius:8px;">
+      <p style="color:${body}">${desc}</p>
+    </div>
+  `
+}
+</script>
+</body>
+</html>
